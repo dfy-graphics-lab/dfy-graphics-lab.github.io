@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DFY Graphics Lab — Autonomous 3D Asset &amp; Verification Pipelines</title>
+  <meta name="description" content="Independent graphics engineering lab building deterministic verification harnesses and long-horizon autonomous workflows for Unity 3D character and interactive scene pipelines.">
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --surface: #141923;
+      --surface-alt: #1b2230;
+      --border: #263042;
+      --text: #e8edf5;
+      --muted: #98a4b8;
+      --accent: #5da9ff;
+      --accent-soft: rgba(93, 169, 255, 0.12);
+      --green: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero {
+      padding: 68px 0 48px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(93, 169, 255, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 0 28px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #09101a;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: #7bb9ff;
+      text-decoration: none;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      text-decoration: none;
+    }
+    section {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 0 0 16px;
+      letter-spacing: -0.01em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--green);
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .arch-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      overflow-x: auto;
+    }
+    .arch-box pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #cfe0f5;
+    }
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .spec-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .spec-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .spec-val {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 48px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        DFY Graphics Lab
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#focus">Research Focus</a>
+        <a href="#harness">Verification Harness</a>
+        <a href="#stack">Target Stack</a>
+        <a href="https://github.com/dfy-graphics-lab">GitHub</a>
+        <a href="mailto:founder@dafeiyu1127.xyz">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="border-top: none;">
+      <span class="badge">Independent 3D Engineering &amp; Verification Lab</span>
+      <h1>Deterministic Verification for Autonomous 3D Asset &amp; Runtime Pipelines</h1>
+      <p class="lead">
+        DFY Graphics Lab builds reproducible evaluation harnesses and multi-step engineering workflows
+        for real-time 3D character assembly, stylized shading, and interactive Unity runtimes—so autonomous
+        agents can iterate across hours or days with hard pixel, geometry, and scope guarantees.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/dfy-graphics-lab/unity-3d-agent-harness">View Open-Source Harness</a>
+        <a class="btn btn-secondary" href="mailto:founder@dafeiyu1127.xyz">founder@dafeiyu1127.xyz</a>
+      </div>
+    </section>
+
+    <section id="focus">
+      <h2>Core Technical Problem</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">01 / LONG-HORIZON DRIFT</span>
+          <h3>Unintended Asset Mutation</h3>
+          <p>
+            During multi-day Unity refactors involving hair/garment rigging, prefab wiring, and shader
+            overrides, autonomous agents frequently modify frozen baseline assets or leave stale metadata
+            outside the active work order.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">02 / SILENT VISUAL REGRESSION</span>
+          <h3>Alpha-Halo &amp; Render Breakage</h3>
+          <p>
+            Semi-transparent stylized shaders (lilToon, cutout hair, layered outlines) often pass C#
+            compilation while introducing dark alpha-fringe halos, blank frames, or resolution drift
+            that stall open-ended visual debugging loops.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">03 / CLOSED-LOOP EVALUATION</span>
+          <h3>Zero-LLM Pre-Gates Before Review</h3>
+          <p>
+            We replace subjective spot-checks with deterministic Python and CLI gates that reject
+            defects at zero model cost, emit structured JSON failure telemetry, and package lossless
+            multi-angle boards for multimodal verification.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="harness">
+      <h2>Open-Source Verification Architecture</h2>
+      <div class="arch-box">
+<pre>Agent Work Order (Unity C# / Material / Mesh Assembly)
+  │
+  ├─► [Gate 1] Scope Guard (SHA-256 TOCTOU-safe snapshot &amp; drift verification)
+  │            Blocks writes to frozen factory roots, symlinks, and out-of-scope assets.
+  │
+  ├─► [Gate 2] Stage-0 Pixel Pre-Gate (0 LLM tokens, O(H·W) 2D prefix sums)
+  │            Rejects blank/flat renders, resolution mismatches, and bright-edge alpha dark halos
+  │            while protecting legitimate dark hair/clothing edges via local luminance contrast.
+  │
+  └─► [Gate 3] Lossless Comparison Board &amp; ROI Crop Synthesizer
+               Generates aligned multi-angle turntable strips and 1:1 zoomed crops
+               for downstream multimodal agents and human QA.</pre>
+      </div>
+      <p style="color: var(--muted); font-size: 0.94rem; margin-top: 14px;">
+        Full source code, CLI specifications, and reproducible test suite are published at
+        <a href="https://github.com/dfy-graphics-lab/unity-3d-agent-harness">github.com/dfy-graphics-lab/unity-3d-agent-harness</a>.
+      </p>
+    </section>
+
+    <section id="stack">
+      <h2>Production Target Stack</h2>
+      <div class="specs">
+        <div class="spec-item">
+          <div class="spec-label">Engine &amp; Pipeline</div>
+          <div class="spec-val">Unity 2022.3 LTS · Built-in RP</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Color &amp; Shading</div>
+          <div class="spec-val">Linear Color · lilToon 2.4+</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Dynamics</div>
+          <div class="spec-val">SpringBone Replay &amp; Cloth Rig</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Harness Runtime</div>
+          <div class="spec-val">Python 3.11+ · NumPy · Pillow</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>&copy; 2026 DFY Graphics Lab &middot; Independent 3D Engineering &amp; Verification</div>
+    <div>
+      <a href="https://github.com/dfy-graphics-lab">github.com/dfy-graphics-lab</a> &middot;
+      <a href="mailto:founder@dafeiyu1127.xyz">founder@dafeiyu1127.xyz</a>
+    </div>
+  </footer>
+</body>
+</html>
